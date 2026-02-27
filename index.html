@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚔️ Window Events Quest</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ░░ LOADING OVERLAY ░░ -->
+    <div id="loading-overlay">
+      <div class="loading-content">
+        <div class="rune-spinner">⚔️</div>
+        <h1 class="loading-title">Loading your quest…</h1>
+        <p class="loading-sub">Please wait while the page loads.</p>
+        <div class="loading-bar-wrap">
+          <div class="loading-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░ SCROLL PROGRESS BAR ░░ -->
+    <div id="progress-bar"></div>
+
+    <!-- ░░ HUD ░░ -->
+    <div id="hud">
+      <div class="hud-title">📡 HUD</div>
+      <div class="hud-row">
+        <span class="hud-label">Width</span>
+        <span class="hud-value" id="hud-width">—</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">Height</span>
+        <span class="hud-value" id="hud-height">—</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">Device</span>
+        <span class="hud-value" id="hud-device">—</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">Scroll</span>
+        <span class="hud-value" id="hud-scroll">0%</span>
+      </div>
+    </div>
+
+    <!-- ░░ BOSS BANNER ░░ -->
+    <div id="boss-banner">
+      <span class="boss-icon">⚠️</span>
+      <span class="boss-text">Boss Approaching!</span>
+      <span class="boss-icon">⚠️</span>
+    </div>
+
+    <!-- ░░ MAIN CONTENT ░░ -->
+    <main id="main-content">
+
+      <!-- HERO -->
+      <section id="hero" class="section hero-section">
+        <div class="section-inner">
+          <div class="hero-badge">⚔️ WINDOW EVENTS QUEST</div>
+          <h1 class="hero-title">Window Events</h1>
+          <p class="hero-desc">
+            Scroll down to unlock each level and learn about the three main
+            window events in JavaScript.
+          </p>
+          <div class="hero-hints">
+            <div class="hint-card">🔄 <strong>Load Event</strong><br/>Runs when the page finishes loading</div>
+            <div class="hint-card">📐 <strong>Resize Event</strong><br/>Runs when the window is resized</div>
+            <div class="hint-card">📜 <strong>Scroll Event</strong><br/>Runs when the user scrolls</div>
+          </div>
+          <a href="#level-1" class="cta-btn">Start ↓</a>
+        </div>
+      </section>
+
+      <!-- LEVEL 1 -->
+      <section id="level-1" class="section level-section locked" data-level="1">
+        <div class="section-inner">
+          <div class="level-badge">LEVEL 1</div>
+          <div class="level-icon">📦</div>
+          <h2 class="level-title">window.load Event</h2>
+          <p class="level-desc">
+            The <code>load</code> event fires once when the page and all its
+            resources have fully loaded. Use it to run code after everything is ready.
+          </p>
+          <div class="level-code">
+            <pre><code>window.addEventListener("load", () => {
+  console.log("Page is fully loaded!");
+});</code></pre>
+          </div>
+          <div class="level-reward">🏆 Reward: +50 XP — Load Event Mastered</div>
+        </div>
+      </section>
+
+      <!-- LEVEL 2 -->
+      <section id="level-2" class="section level-section locked" data-level="2">
+        <div class="section-inner">
+          <div class="level-badge">LEVEL 2</div>
+          <div class="level-icon">📐</div>
+          <h2 class="level-title">window.resize Event</h2>
+          <p class="level-desc">
+            The <code>resize</code> event fires when the browser window is resized.
+            Wrap it in a <strong>debounce</strong> to avoid running too many times.
+          </p>
+          <div class="level-code">
+            <pre><code>window.addEventListener("resize", debounce(() => {
+  updateHUD();
+}, 200));</code></pre>
+          </div>
+          <div class="level-reward">🏆 Reward: +75 XP — Resize Event Mastered</div>
+        </div>
+      </section>
+
+      <!-- LEVEL 3 -->
+      <section id="level-3" class="section level-section locked" data-level="3">
+        <div class="section-inner">
+          <div class="level-badge">LEVEL 3</div>
+          <div class="level-icon">🖱️</div>
+          <h2 class="level-title">window.scroll Event</h2>
+          <p class="level-desc">
+            The <code>scroll</code> event fires as the user scrolls the page.
+            Use <strong>throttle</strong> to limit how often the handler runs.
+          </p>
+          <div class="level-code">
+            <pre><code>window.addEventListener("scroll", throttle(() => {
+  updateProgress();
+}, 50));</code></pre>
+          </div>
+          <div class="level-reward">🏆 Reward: +100 XP — Scroll Event Mastered</div>
+        </div>
+      </section>
+
+      <!-- LEVEL 4 -->
+      <section id="level-4" class="section level-section locked" data-level="4">
+        <div class="section-inner">
+          <div class="level-badge">LEVEL 4</div>
+          <div class="level-icon">⚡</div>
+          <h2 class="level-title">Throttle Function</h2>
+          <p class="level-desc">
+            <strong>Throttle</strong> limits a function to run at most once
+            per set interval. Use it with <code>scroll</code> and other
+            high-frequency events to improve performance.
+          </p>
+          <div class="level-code">
+            <pre><code>function throttle(fn, limit) {
+  let lastCall = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - lastCall >= limit) {
+      lastCall = now;
+      fn.apply(this, args);
+    }
+  };
+}</code></pre>
+          </div>
+          <div class="level-reward">🏆 Reward: +125 XP — Throttle Mastered</div>
+        </div>
+      </section>
+
+      <!-- LEVEL 5 -->
+      <section id="level-5" class="section level-section locked" data-level="5">
+        <div class="section-inner">
+          <div class="level-badge">LEVEL 5</div>
+          <div class="level-icon">🛡️</div>
+          <h2 class="level-title">Debounce Function</h2>
+          <p class="level-desc">
+            <strong>Debounce</strong> delays a function until the user stops
+            triggering the event. Use it with <code>resize</code> and input
+            events to avoid unnecessary calls.
+          </p>
+          <div class="level-code">
+            <pre><code>function debounce(fn, delay) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
+}</code></pre>
+          </div>
+          <div class="level-reward">🏆 Reward: +150 XP — Debounce Mastered</div>
+        </div>
+      </section>
+
+      <!-- BOSS SECTION -->
+      <section id="boss" class="section boss-section locked" data-level="boss">
+        <div class="section-inner">
+          <div class="level-badge boss-badge">⚠️ FINAL BOSS</div>
+          <div class="level-icon boss-icon-big">👹</div>
+          <h2 class="level-title boss-title">All Events Combined</h2>
+          <p class="level-desc">
+            You have learned all three window events: <code>load</code>,
+            <code>resize</code>, and <code>scroll</code>, plus how to use
+            <strong>throttle</strong> and <strong>debounce</strong> for better performance.
+          </p>
+          <div class="boss-stats">
+            <div class="stat-card">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Events Mastered</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">500</div>
+              <div class="stat-label">XP Earned</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">2</div>
+              <div class="stat-label">Techniques Learned</div>
+            </div>
+          </div>
+          <div class="victory-msg">
+            🎉 Well done! You have completed the Window Events Quest! 🎉
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
